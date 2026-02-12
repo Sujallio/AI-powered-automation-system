@@ -1,0 +1,83 @@
+{
+  "fields": [
+    {
+      "name": "full_name",
+      "description": "Candidate's full name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "email",
+      "description": "Email address of the candidate",
+      "type": "email",
+      "required": true
+    },
+    {
+      "name": "phone",
+      "description": "Phone number with country code if available",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "current_location",
+      "description": "Current city and country of residence",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "experience_years",
+      "description": "Total years of professional work experience",
+      "type": "number",
+      "required": false
+    },
+    {
+      "name": "current_role",
+      "description": "Current job title or most recent position",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "current_company",
+      "description": "Current employer or most recent company",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "skills",
+      "description": "List of key technical skills, programming languages, and tools",
+      "type": "array",
+      "required": false
+    },
+    {
+      "name": "education",
+      "description": "Highest degree obtained (e.g., Bachelor's in Computer Science)",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "university",
+      "description": "Name of university or educational institution",
+      "type": "string",
+      "required": false
+    },
+    {
+      "name": "linkedin_url",
+      "description": "LinkedIn profile URL if mentioned",
+      "type": "url",
+      "required": false
+    },
+    {
+      "name": "github_url",
+      "description": "GitHub profile URL if mentioned",
+      "type": "url",
+      "required": false
+    },
+    {
+      "name": "summary",
+      "description": "Brief professional summary or objective (2-3 sentences)",
+      "type": "text",
+      "required": false
+    }
+  ],
+  "extraction_instructions": "Extract information accurately from the resume. If a field is not found, use null. For skills, extract the most relevant technical skills. Be precise and avoid hallucination."
+}

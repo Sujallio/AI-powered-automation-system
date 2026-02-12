@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Parser Agent</title>
+    <meta name="description" content="Automatically parse resumes from Gmail and export to Google Sheets using AI">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🤖 AI Resume Parser Agent</h1>
+                <p class="subtitle">Automatically extract structured data from resumes in Gmail</p>
+            </div>
+        </header>
+
+        <!-- Status Bar -->
+        <div class="status-bar" id="statusBar">
+            <div class="status-indicator" id="statusIndicator"></div>
+            <span id="statusText">Not Connected</span>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Authentication Section -->
+            <section class="card" id="authSection">
+                <h2>🔐 Step 1: Authentication</h2>
+                <p>Connect to your Google account to access Gmail and Google Sheets</p>
+
+                <div class="form-group">
+                    <label for="spreadsheetId">Google Sheets ID (Optional)</label>
+                    <input type="text" id="spreadsheetId"
+                        placeholder="Enter existing spreadsheet ID or leave blank to create new" class="input-field">
+                    <small>Find this in the URL:
+                        docs.google.com/spreadsheets/d/<strong>SPREADSHEET_ID</strong>/edit</small>
+                </div>
+
+                <button id="authenticateBtn" class="btn btn-primary">
+                    Authenticate with Google
+                </button>
+
+                <button id="createSheetBtn" class="btn btn-secondary" style="display: none;">
+                    Create New Spreadsheet
+                </button>
+            </section>
+
+            <!-- Configuration Section -->
+            <section class="card" id="configSection" style="display: none;">
+                <h2>⚙️ Step 2: Configure Fields</h2>
+                <p>Define which fields to extract from resumes</p>
+
+                <div class="field-list" id="fieldList">
+                    <!-- Fields will be loaded here -->
+                </div>
+
+                <button id="addFieldBtn" class="btn btn-outline">+ Add Custom Field</button>
+                <button id="saveFieldsBtn" class="btn btn-primary">Save Configuration</button>
+            </section>
+
+            <!-- Processing Section -->
+            <section class="card" id="processSection" style="display: none;">
+                <h2>🚀 Step 3: Process Emails</h2>
+                <p>Search and process resumes from Gmail</p>
+
+                <div class="form-group">
+                    <label for="searchQuery">Gmail Search Query</label>
+                    <input type="text" id="searchQuery" value="subject:(application OR resume) has:attachment"
+                        class="input-field">
+                    <small>Use Gmail search syntax (e.g., "from:hr@company.com has:attachment")</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="maxEmails">Maximum Emails to Process</label>
+                    <input type="number" id="maxEmails" value="50" min="1" max="500" class="input-field">
+                </div>
+
+                <button id="processBtn" class="btn btn-primary btn-large">
+                    Start Processing
+                </button>
+
+                <div class="progress-container" id="progressContainer" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p id="progressText">Processing...</p>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="card" id="resultsSection" style="display: none;">
+                <h2>📊 Results</h2>
+                <p>View and access your processed data</p>
+
+                <div class="result-info">
+                    <div class="info-item">
+                        <strong>Spreadsheet:</strong>
+                        <a id="spreadsheetLink" href="#" target="_blank">Open in Google Sheets</a>
+                    </div>
+                    <div class="info-item">
+                        <strong>Records Processed:</strong>
+                        <span id="recordCount">0</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Status:</strong>
+                        <span id="processStatus">Ready</span>
+                    </div>
+                </div>
+
+                <button id="processMoreBtn" class="btn btn-secondary">
+                    Process More Emails
+                </button>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p></p>
+        </footer>
+    </div>
+
+    <!-- Custom Field Modal -->
+    <div id="fieldModal" class="modal">
+        <div class="modal-content">
+            <h3>Add Custom Field</h3>
+
+            <div class="form-group">
+                <label for="fieldName">Field Name</label>
+                <input type="text" id="fieldName" class="input-field" placeholder="e.g., linkedin_url">
+            </div>
+
+            <div class="form-group">
+                <label for="fieldDescription">Description</label>
+                <input type="text" id="fieldDescription" class="input-field" placeholder="e.g., LinkedIn profile URL">
+            </div>
+
+            <div class="form-group">
+                <label for="fieldType">Field Type</label>
+                <select id="fieldType" class="input-field">
+                    <option value="string">String</option>
+                    <option value="email">Email</option>
+                    <option value="number">Number</option>
+                    <option value="array">Array</option>
+                    <option value="url">URL</option>
+                    <option value="text">Text (Long)</option>
+                </select>
+            </div>
+
+            <div class="modal-actions">
+                <button id="cancelFieldBtn" class="btn btn-outline">Cancel</button>
+                <button id="confirmFieldBtn" class="btn btn-primary">Add Field</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
